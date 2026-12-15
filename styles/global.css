@@ -42,10 +42,33 @@ html {
     font-family: var(--ff-text);
     font-weight: var(--fw-base);
     font-size: var(--fs-base);
-    line-height: 1.25;
+    line-height: 1.5;
     color: var(--text-color-secondary);
 }
 
 body {
     background-color: var(--bg-color);
+}
+
+h1, h2, h3 {
+    font-weight: var(--fw-bold);
+    line-height: 1.25;
+    color: var(--text-color-primary);
+}
+
+h1 {
+    font-size: var(--fs-2xl);
+}
+
+h2 {
+    font-size: var(--fs-xl);
+}
+
+h3 {
+    font-size: var(--fs-lg);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
 }

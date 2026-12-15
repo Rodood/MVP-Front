@@ -1,3 +1,30 @@
 header {
     border-bottom: 1px solid var(--stroke-color);
+
+    .user-sections a {
+        border-radius: .5rem;
+
+        .icon-active {
+            display: none;
+        }
+    }
+
+    .user-sections a:hover {
+        background-color: var(--stroke-color);
+        color: var(--text-color-primary);
+    }
+
+    .user-sections a:focus {
+        background-color: var(--focus-color);
+        border: 1px solid var(--border-focus-color);
+        color: var(--brand-color);
+
+        .icon-default {
+            display: none;
+        }
+
+        .icon-active {
+            display: block;
+        }
+    }
 }

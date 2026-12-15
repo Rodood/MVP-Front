@@ -19,6 +19,8 @@
     --stroke-color: #334155;
     --border-hover-color: #90a1b9;
     --brand-color: #55E6AF;
+    --focus-color: #00D4921A;
+    --border-focus-color: #00D49240;
 
     /* Cores de texto */
     --text-color-primary: #F1F5F9;

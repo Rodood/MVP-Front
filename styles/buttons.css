@@ -1,0 +1,24 @@
+.btn {
+    --btn-bg-color: var(--surface-color);
+    --btn-color: var(--text-color-primary);
+    border: 1px solid var(--stroke-color);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+
+    border-radius: .5rem;
+
+    font: var(--fw-md) var(--fs-base)/1.5rem var(--ff-text);
+
+    cursor: pointer;
+
+    background: var(--btn-bg-color);
+    color: var(--btn-color);
+}
+
+.btn:hover {
+    --btn-bg-color: var(--hover-color);
+    border-color: var(--border-hover-color);
+}

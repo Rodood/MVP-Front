@@ -1,0 +1,61 @@
+.container {
+    --max-width: 80rem;
+    margin-inline: 3rem;
+}
+
+.py-sm {
+    padding-block: .5rem;
+}
+
+.py-base {
+    padding-block: 1rem;
+}
+
+.px-sm {
+    padding-inline: .75rem;
+}
+
+.px-lg {
+    padding-inline: 8rem;
+}
+
+.flex {
+    display: flex;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.space-between {
+    justify-content: space-between;
+}
+
+.gap-\.5{
+    gap: .5rem;
+}
+
+.gap-1 {
+    gap: 1rem;
+}
+
+.gap-1\.5 {
+    gap: 1.5rem;
+}
+
+.size-16x16 {
+    width: 1rem;
+    height: 1rem;
+}
+
+.navigation-background {
+    background-color: var(--nav-color);
+}
+
+.fs-sm {
+    font-size: var(--fs-sm);
+}
+
+.fw-600 {
+    font-weight: var(--fw-md);
+}

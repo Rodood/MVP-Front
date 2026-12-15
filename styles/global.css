@@ -1,0 +1,51 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    font: inherit;
+}
+
+:root {
+    /* Cores */
+    --nav-color: #111A2C;
+    --bg-color: #0F172A;
+    --surface-color: #141E30;
+    --hover-color: #1E293B;
+    --stroke-color: #334155;
+    --brand-color: #55E6AF;
+
+    /* Cores de texto */
+    --text-color-primary: #F1F5F9;
+    --text-color-secondary: #AAB8CD;
+
+    /* Fontes */
+    --ff-title: 'Space Grotesk', sans-serif; 
+    --ff-text: 'DM Sans', sans-serif;
+
+    --fw-base: 400;
+    --fw-md: 600;
+    --fw-bold: 700;
+
+    --fs-sm: .725rem;
+    --fs-base: 1rem;
+    --fs-lg: 1.5rem;
+    --fs-xl: 2rem;
+    --fs-2xl: 3.5rem;
+}
+
+html {
+    font-family: var(--ff-text);
+    font-weight: var(--fw-base);
+    font-size: var(--fs-base);
+    line-height: 1.25;
+    color: var(--text-color-secondary);
+}
+
+body {
+    background-color: var(--bg-color);
+}

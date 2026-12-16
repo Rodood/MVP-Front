@@ -1,0 +1,95 @@
+.articles {
+    margin-top: 1rem;
+    padding-bottom: 3.5rem;
+}
+
+.review {
+    background-color: var(--surface-color);
+    border: 1px solid var(--stroke-color);
+    border-radius: 1rem;
+    padding: 1.5rem;
+}
+
+.review-info {
+    display: flex;
+    justify-content: space-between;
+
+    .game {
+        .tags {
+            display: flex;
+            gap: .5rem;
+            font-size: var(--fs-sm);
+            margin-top: .25rem;
+
+            .platform-tags .tag {
+                color: var(--text-color-primary);
+            }
+
+            .status-tag .tag {
+                background-color: var(--focus-color);
+                border-color: var(--border-focus-color);
+                color: var(--brand-color);
+            }
+        }
+    }
+
+    .score {
+        display: flex;
+        gap: .5rem;
+        align-items: center;
+        padding: .5rem .75rem;
+
+        background-color: var(--focus-color);
+        border: 1px solid var(--border-focus-color);
+        border-radius: .75rem;
+        
+        p{
+            color: var(--brand-color);
+            margin-bottom: 0;
+        }
+
+        img {
+            width: 1rem;
+        }
+
+        span {
+            font-size: var(--fs-lg);
+        }
+    }
+}
+
+.dates {
+    display: flex;
+    gap: 1.25rem;
+
+    font-size: .875rem;
+
+    margin-block: .75rem;
+
+    span {
+        color: var(--text-color-primary);
+        font-weight: var(--fw-bold);
+    }
+}
+
+.articles p {
+    color: var(--text-color-primary);
+    margin-bottom: .75rem;
+}
+
+.buttons {
+    padding-top: .75rem;
+    display: flex;
+    gap: .5rem;
+    justify-content: flex-end;
+
+    .delete-btn {
+        background-color:  #4D021899;
+        border-color:  #8B0836;
+        color: #FFCCD3;
+
+        &:hover {
+            background-color: #8B083699;
+        }
+    }
+}

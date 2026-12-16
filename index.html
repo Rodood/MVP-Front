@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,8 +9,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+        rel="stylesheet">
 </head>
+
 <body>
     <header class="navigation-background">
         <div class="container py-base px-lg flex items-center space-between gap-1.5">
@@ -22,7 +26,8 @@
 
             <div class="user-sections flex gap-.5 fw-600">
                 <a href="#" class="flex items-center gap-.5 px-sm py-sm">
-                    <img class="icon-default" src="/assets/icons/checkpoint-icone-grid.svg" alt="Imagem de itens enfileirados">
+                    <img class="icon-default" src="/assets/icons/checkpoint-icone-grid.svg"
+                        alt="Imagem de itens enfileirados">
                     <img class="icon-active" src="/assets/icons/checkpoint-icone-grid-selecionado-menta.svg" alt="">
                     <p>Catálogo de Jogos</p>
                 </a>
@@ -65,7 +70,8 @@
 
             <section class="jogos-search">
                 <div class="title">
-                    <img src="assets/icons/checkpoint-icone-grid-selecionado-menta.svg" alt="Imagem de itens enfileirados">
+                    <img src="assets/icons/checkpoint-icone-grid-selecionado-menta.svg"
+                        alt="Imagem de itens enfileirados">
                     <div class="text">
                         <h2>Catálogo de Jogos</h2>
                         <p class="fs-sm">Explore a biblioteca e encontre seu próximo favorito.</p>
@@ -76,12 +82,7 @@
                     <div class="search-filters">
                         <div class="game-name grid">
                             <label for="search">Nome do jogo</label>
-                            <input 
-                                id="search" 
-                                name="search" 
-                                type="search"
-                                placeholder="Buscar por título..."
-                            >
+                            <input id="search" name="search" type="search" placeholder="Buscar por título...">
                         </div>
 
                         <div class="genre-filter grid">
@@ -209,46 +210,46 @@
 
         <div class="meus-registros">
             <section class="register-banner">
-                    <div class="notice">
-                        <img src="assets/icons/checkpoint-icone-book.svg" alt="ícone de livro">
-                        <p>SEU DIÁRIO DE JOGOS</p>
-                    </div>
+                <div class="notice">
+                    <img src="assets/icons/checkpoint-icone-book.svg" alt="ícone de livro">
+                    <p>SEU DIÁRIO DE JOGOS</p>
+                </div>
 
-                    <h1>Meus Registros</h1>
-                    <p>Acompanhe o que está jogando e relembre suas aventuras.</p>
+                <h1>Meus Registros</h1>
+                <p>Acompanhe o que está jogando e relembre suas aventuras.</p>
 
-                    <button class="register">
-                        <img src="assets/icons/checkpoint-icone-plus-escuro.svg" alt="ícone de adicionar">
-                        Encontrar jogo para registrar
-                    </button>
+                <button class="register">
+                    <img src="assets/icons/checkpoint-icone-plus-escuro.svg" alt="ícone de adicionar">
+                    Encontrar jogo para registrar
+                </button>
             </section>
 
             <div class="status-filters">
-                <button>
+                <button class="status">
                     Todos
                 </button>
-                <button>
+                <button class="status">
                     Quero Jogar
                 </button>
-                <button>
+                <button class="status">
                     Jogarei Depois
                 </button>
-                <button>
+                <button class="status">
                     Jogando
                 </button>
-                <button>
+                <button class="status">
                     Joguei
                 </button>
-                <button>
+                <button class="status">
                     Zerei
                 </button>
-                <button>
+                <button class="status">
                     Aposentei
                 </button>
-                <button>
+                <button class="status">
                     Guardei
                 </button>
-                <button>
+                <button class="status">
                     Abandonei
                 </button>
             </div>
@@ -262,21 +263,25 @@
                     <div class="review-info">
                         <div class="game">
                             <h2>Hades</h2>
-                            <div class="platform-tags">
-                                <div class="tag">
-                                    Switch
+
+                            <div class="tags">
+                                <div class="platform-tags">
+                                    <div class="tag">
+                                        Switch
+                                    </div>
+                                </div>
+                                <div class="status-tag">
+                                    <div class="tag">
+                                        Zerei
+                                    </div>
                                 </div>
                             </div>
-                            <div class="status-tag">
-                                <div class="tag">
-                                    Zerei
-                                </div>
-                            </div>
+
                         </div>
-                        
+
                         <div class="score">
                             <img src="/assets/icons/checkpoint-icone-star.svg" alt="ícone de estrela">
-                            <span class="caps">9</span>/10
+                            <p><span>9</span>/10</p>
                         </div>
                     </div>
 
@@ -289,17 +294,18 @@
                         </div>
                     </div>
 
-                    <p>O combate faz cada tentativa valer a pena, mas foram os diálogos que me fizeram voltar ao Submundo.</p>
+                    <p>O combate faz cada tentativa valer a pena, mas foram os diálogos que me fizeram voltar ao
+                        Submundo.</p>
 
                     <div class="divider"></div>
 
                     <div class="buttons">
-                        <button class="btn">
+                        <button class="btn gap-.5 px-sm py-sm">
                             <img src="assets/icons/checkpoint-icone-edit.svg" alt="ícone de um lápis">
                             Editar
                         </button>
 
-                        <button class="delete-btn">
+                        <button class="btn gap-.5 px-sm py-sm delete-btn">
                             <img src="assets/icons/checkpoint-icone-trash.svg" alt="ícone de lixeira">
                             Excluir
                         </button>
@@ -309,4 +315,5 @@
         </div>
     </main>
 </body>
+
 </html>

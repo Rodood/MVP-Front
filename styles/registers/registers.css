@@ -1,0 +1,33 @@
+@import url(articles.css);
+
+.status-filters {
+    display: flex;
+    gap: 1rem;
+
+    margin-bottom: 1rem;
+}
+
+.status {
+    background-color: var(--surface-color);
+    border: 1px solid var(--stroke-color);
+    border-radius: 2rem;
+
+    padding: .5rem .875rem;
+
+    cursor: pointer;
+
+    color: var(--text-color-primary);
+
+    font-weight: var(--fw-bold);
+
+    &:hover {
+        background-color: var(--hover-color);
+        border-color: var(--border-hover-color);
+    }
+
+    &:focus {
+        background-color: var(--focus-color);
+        border-color: var(--border-focus-color);
+        color: var(--brand-color);
+    }
+}

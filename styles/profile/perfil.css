@@ -1,0 +1,66 @@
+.perfil {
+    background-color: var(--surface-color);
+    margin-bottom: 3.5rem;
+}
+
+.empty-login {
+    display: none;
+    justify-items: center;
+    gap: .75rem;
+    border: 1px dashed var(--stroke-color);
+    border-radius: .75rem;
+
+    padding: 3rem 1.25rem;
+
+    img {
+        background-color: var(--hover-color);
+        border-radius: .75rem;
+        padding: .5rem;
+    }
+
+    p {
+        font-size: var(--fs-sm);
+    }
+}
+
+.login {
+    border: 1px solid var(--stroke-color);
+    border-radius: .75rem;
+
+    padding: 1.75rem;
+
+    .user-info {
+        display: flex;
+        justify-content: space-between;
+
+        .profile {
+            display: flex;
+            gap: 1rem;
+        }
+
+        margin-bottom: 1.25rem;
+    }
+
+    .user-register {
+        display: flex;
+        gap: .75rem;
+
+        margin-bottom: 1.25rem;
+
+        .data {
+            background-color: var(--bg-color);
+            border: 1px solid var(--stroke-color);
+            border-radius: .5rem;
+            padding: 1rem;
+
+            display: grid;
+            gap: .5rem;
+            
+            .number {
+                color: var(--brand-color);
+                font-size: var(--fs-lg);
+                font-weight: var(--fw-bold);
+            }
+        }
+    }
+}

@@ -1,8 +1,11 @@
-.search-filters select {
+select {
     background-color: var(--bg-color);
+    border: 0;
+    color: var(--text-color-primary)
+}
+
+.search-filters select {
     border: 1px solid var(--stroke-color);
     border-radius: .5rem;
     padding: .75rem .875rem;
-    
-    color: var(--text-color-primary);
 }

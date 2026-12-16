@@ -62,6 +62,103 @@
                 </div>
                 <img src="assets/checkpoint-banner.svg" alt="banner de um controle">
             </section>
+
+            <section class="jogos-search">
+                <div class="title">
+                    <img src="assets/icons/checkpoint-icone-grid-selecionado-menta.svg" alt="Imagem de itens enfileirados">
+                    <div class="text">
+                        <h2>Catálogo de Jogos</h2>
+                        <p>Explore a biblioteca e encontre seu próximo favorito.</p>
+                    </div>
+                </div>
+
+                <form class="search" role="search" action="#">
+                    <div class="game-name">
+                        <label for="search">Nome do jogo</label>
+                        <input 
+                            id="search" 
+                            name="search" 
+                            type="search"
+                            placeholder="Buscar por título..."
+                        >
+                    </div>
+
+                    <div class="genre-filter">
+                        <label for="genre">Gênero</label>
+                        <select name="genre" id="genre">
+                            <option value="">Todos os gêneros</option>
+                        </select>
+                    </div>
+
+                    <div class="platform-filter">
+                        <label for="platform">Plataforma</label>
+                        <select name="platform" id="platform">
+                            <option value="">Todas as plataformas</option>
+                        </select>
+                    </div>
+
+                    <button class="btn">
+                        <img src="assets/icons/checkpoint-icone-filter.svg" alt="ícone de filtros">
+                        <p>Limpar filtros</p>
+                    </button>
+
+                    <div class="results">
+                        <p><span>6 jogos</span> encontrados</p>
+
+                        <div class="order">
+                            <label for="order-by">Ordenar:</label>
+                            <select name="order-by" id="order-by">
+                                <option value="">Em destaque</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="games">
+                    <div class="gamecard">
+                        <button class="game-info">
+                            Hollow Knight
+                            <img src="assets/icons/checkpoint-icone-arrow.svg" alt="">
+                        </button>
+
+                        <div class="info">
+                            <div>
+                                <div class="date">
+                                    <img src="assets/icons/checkpoint-icone-calendar.svg" alt="ícone de calendário">
+                                    <span class="calendar">24/02/2017</span>
+                                </div>
+                                <div class="studio">
+                                    <img src="assets/icons/checkpoint-icone-studio.svg" alt="ícone de estudio">
+                                    <span class="studio-name">Team Cherry</span>
+                                </div>
+                            </div>
+
+                            <div class="genre-tags">
+                                <div class="tag">
+                                    Metroidvania
+                                </div>
+                                <div class="tag">
+                                    Ação
+                                </div>
+                            </div>
+
+                            <div class="platform-tags">
+                                <div class="tag">PC</div>
+                                <div class="tag">Switch</div>
+                                <div class="tag">PS4</div>
+                                <div class="tag">Xbox One</div>
+                            </div>
+
+                            <div class="divider"></div>
+
+                            <button class="register">
+                                <img src="assets/icons/checkpoint-icone-plus.svg" alt="ícone de adicionar">
+                                Registrar Jogo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </div>
     </main>
 </body>

@@ -5,7 +5,7 @@
     align-items: center;
     justify-items: center;
     padding: 2.25rem 2rem;
-    margin-top: 2rem;
+    margin-block: 2rem;
 
     background: radial-gradient(at 86% 40%, rgb(25, 68, 59) 0%, rgb(21, 46, 48) 43%, rgb(20, 33, 50) 76%);
 

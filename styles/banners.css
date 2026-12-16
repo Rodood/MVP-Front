@@ -55,8 +55,31 @@
     h1 {
         margin-bottom: .25rem;
     }
+}
 
-    p {
-        margin-bottom: 1rem;
+.banner-perfil {
+    align-items: center;
+    padding: 2.25rem 2rem;
+    margin-block: 2rem;
+    background: linear-gradient(to right bottom in oklab, rgb(20, 30, 48) 0%, rgb(32, 60, 60) 100%);
+
+    border: 1px solid var(--stroke-color);
+    border-radius: .5rem;
+
+    .notice {
+        display: flex;
+        font: var(--fw-bold) var(--fs-sm)/1.5rem var(--ff-title);
+        gap: .5rem;
+        color: var(--brand-color);
+
+        img {
+            width: 1.2rem;
+        }
+
+        margin-bottom: .25rem;
+    }
+
+    h1 {
+        margin-bottom: .25rem;
     }
 }

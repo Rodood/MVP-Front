@@ -1,11 +1,16 @@
 select {
     background-color: var(--bg-color);
     border: 0;
-    color: var(--text-color-primary)
+    color: var(--text-color-primary);
+    cursor: pointer;
 }
 
 .search-filters select {
     border: 1px solid var(--stroke-color);
     border-radius: .5rem;
     padding: .75rem .875rem;
+
+    &:hover {
+        border-color: var(--border-hover-color);
+    }
 }

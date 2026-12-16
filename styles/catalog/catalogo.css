@@ -47,6 +47,10 @@
 
         position: relative;
 
+        &:hover {
+            border-color: var(--border-hover-color);
+        }
+        
         &::placeholder {
             color: var(--text-color-secondary);
             font: inherit;

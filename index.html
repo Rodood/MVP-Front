@@ -68,39 +68,41 @@
                     <img src="assets/icons/checkpoint-icone-grid-selecionado-menta.svg" alt="Imagem de itens enfileirados">
                     <div class="text">
                         <h2>Catálogo de Jogos</h2>
-                        <p>Explore a biblioteca e encontre seu próximo favorito.</p>
+                        <p class="fs-sm">Explore a biblioteca e encontre seu próximo favorito.</p>
                     </div>
                 </div>
 
                 <form class="search" role="search" action="#">
-                    <div class="game-name">
-                        <label for="search">Nome do jogo</label>
-                        <input 
-                            id="search" 
-                            name="search" 
-                            type="search"
-                            placeholder="Buscar por título..."
-                        >
-                    </div>
+                    <div class="search-filters">
+                        <div class="game-name grid">
+                            <label for="search">Nome do jogo</label>
+                            <input 
+                                id="search" 
+                                name="search" 
+                                type="search"
+                                placeholder="Buscar por título..."
+                            >
+                        </div>
 
-                    <div class="genre-filter">
-                        <label for="genre">Gênero</label>
-                        <select name="genre" id="genre">
-                            <option value="">Todos os gêneros</option>
-                        </select>
-                    </div>
+                        <div class="genre-filter grid">
+                            <label for="genre">Gênero</label>
+                            <select name="genre" id="genre">
+                                <option value="">Todos os gêneros</option>
+                            </select>
+                        </div>
 
-                    <div class="platform-filter">
-                        <label for="platform">Plataforma</label>
-                        <select name="platform" id="platform">
-                            <option value="">Todas as plataformas</option>
-                        </select>
-                    </div>
+                        <div class="platform-filter grid">
+                            <label for="platform">Plataforma</label>
+                            <select name="platform" id="platform">
+                                <option value="">Todas as plataformas</option>
+                            </select>
+                        </div>
 
-                    <button class="btn">
-                        <img src="assets/icons/checkpoint-icone-filter.svg" alt="ícone de filtros">
-                        <p>Limpar filtros</p>
-                    </button>
+                        <button class="btn gap-.5 px-sm">
+                            <img src="assets/icons/checkpoint-icone-filter.svg" alt="ícone de filtros">
+                            <p>Limpar filtros</p>
+                        </button>
+                    </div>
 
                     <div class="results">
                         <p><span>6 jogos</span> encontrados</p>

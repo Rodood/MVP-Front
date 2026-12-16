@@ -3,3 +3,5 @@
 @import url(header.css);
 @import url(buttons.css);
 @import url(banner.css);
+@import url(catalog/catalogo.css);
+@import url(catalog/select.css);

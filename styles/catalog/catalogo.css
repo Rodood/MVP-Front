@@ -1,0 +1,68 @@
+.title {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1rem;
+
+    img {
+        padding: .45rem;
+        background-color: var(--focus-color);
+        border: 1px solid var(--border-focus-color);
+        border-radius: .75rem;
+    }
+
+    p {
+        margin-top: .25rem;
+    }
+}
+
+.search-filters {
+    display: grid;
+    grid-template-columns: 4fr 1fr 1fr 1fr;
+    padding: 1rem;
+    align-items: end;
+    gap: 1.5rem;
+
+    background-color: var(--surface-color);
+    border: 1px solid var(--stroke-color);
+    border-radius: .5rem;
+
+    font-family: var(--ff-text);
+    color: var(--text-color-primary);
+
+    margin-bottom: .75rem;
+
+    label {
+        margin-bottom: .5rem;
+    }
+
+    input {
+        background-color: var(--bg-color);
+        border: 1px solid var(--stroke-color);
+        border-radius: .5rem;
+
+        padding-block: .75rem;
+        padding-inline: 2.5rem .875rem;
+
+        position: relative;
+
+        &::placeholder {
+            color: var(--text-color-secondary);
+            font: inherit;
+        }
+
+        &::after {
+            content: "";
+            position: absolute;
+            background: url(../../assets/icons/checkpoint-icone-search.svg);
+            right: 1rem;
+            width: 1rem;
+            height: 1rem;
+        }
+    }
+
+    .btn {
+        padding-block: .75rem;
+    }
+}

@@ -7,8 +7,6 @@
     padding: 2.25rem 2rem;
     margin-block: 2rem;
 
-    background: radial-gradient(at 86% 40%, rgb(25, 68, 59) 0%, rgb(21, 46, 48) 43%, rgb(20, 33, 50) 76%);
-
     border: 1px solid #31544D;
     border-radius: .5rem;
 
@@ -30,5 +28,35 @@
         span {
             color: var(--brand-color);
         }
+    }
+}
+
+.register-banner {
+    align-items: center;
+    padding: 2.25rem 2rem;
+    margin-block: 2rem;
+    background: linear-gradient(to right bottom in oklab, rgb(20, 30, 48) 0%, rgb(34, 39, 71) 100%);
+
+    border: 1px solid var(--stroke-color);
+    border-radius: .5rem;
+
+    .notice {
+        display: flex;
+        font: var(--fw-bold) var(--fs-sm)/1.5rem var(--ff-title);
+        gap: .5rem;
+        color: #abb2f7;
+
+        img {
+            width: 1.2rem;
+        }
+        margin-bottom: .25rem;
+    }
+
+    h1 {
+        margin-bottom: .25rem;
+    }
+
+    p {
+        margin-bottom: 1rem;
     }
 }

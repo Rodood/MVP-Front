@@ -4,7 +4,7 @@
 }
 
 .empty-login {
-    display: none;
+    display: grid;
     justify-items: center;
     gap: .75rem;
     border: 1px dashed var(--stroke-color);

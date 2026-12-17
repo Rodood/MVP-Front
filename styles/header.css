@@ -14,7 +14,7 @@ header {
         color: var(--text-color-primary);
     }
 
-    .user-sections a:focus {
+    .user-sections a.active {
         background-color: var(--focus-color);
         border: 1px solid var(--border-focus-color);
         color: var(--brand-color);

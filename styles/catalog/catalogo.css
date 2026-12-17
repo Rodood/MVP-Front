@@ -45,7 +45,7 @@
         padding-block: .75rem;
         padding-inline: 2.5rem .875rem;
 
-        position: relative;
+        width: 100%;
 
         &:hover {
             border-color: var(--border-hover-color);
@@ -55,14 +55,18 @@
             color: var(--text-color-secondary);
             font: inherit;
         }
+    }
 
-        &::after {
-            content: "";
+    .search-field {
+        position: relative;
+
+        img {
             position: absolute;
-            background: url(../../assets/icons/checkpoint-icone-search.svg);
-            right: 1rem;
-            width: 1rem;
-            height: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            left: .75rem;
+            width: 1.5rem;
+            pointer-events: none;
         }
     }
 

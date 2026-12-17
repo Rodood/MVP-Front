@@ -9,38 +9,36 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
 </head>
 
 <body>
     <header class="navigation-background">
         <div class="container py-base px-lg flex items-center space-between gap-1.5">
             <div class="logo">
-                <a href="#" class="flex item-center gap-.5">
-                    <img src="/assets//icons/checkpoint-marca.svg" alt="Imagem de um controle">
+                <a href="#" class="flex items-center gap-.5">
+                    <img src="assets/icons/checkpoint-marca.svg" alt="Imagem de um controle">
                     <h3>Katalog</h3>
                 </a>
             </div>
 
             <div class="user-sections flex gap-.5 fw-600">
                 <a href="#" class="flex items-center gap-.5 px-sm py-sm">
-                    <img class="icon-default" src="/assets/icons/checkpoint-icone-grid.svg"
+                    <img class="icon-default" src="assets/icons/checkpoint-icone-grid.svg"
                         alt="Imagem de itens enfileirados">
-                    <img class="icon-active" src="/assets/icons/checkpoint-icone-grid-selecionado-menta.svg" alt="">
+                    <img class="icon-active" src="assets/icons/checkpoint-icone-grid-selecionado-menta.svg" alt="">
                     <p>Catálogo de Jogos</p>
                 </a>
 
                 <a href="#" class="flex items-center gap-.5 px-sm py-sm">
                     <img class="icon-default" src="assets/icons/checkpoint-icone-book.svg" alt="Imagem de livro">
-                    <img class="icon-active" src="/assets/icons/checkpoint-icone-book-ativo-menta.svg" alt="">
+                    <img class="icon-active" src="assets/icons/checkpoint-icone-book-ativo-menta.svg" alt="">
                     <p>Meus Registros</p>
                 </a>
 
                 <a href="#" class="flex items-center gap-.5 px-sm py-sm">
                     <img class="icon-default" src="assets/icons/checkpoint-icone-user.svg" alt="Imagem de uma pessoa">
-                    <img class="icon-active" src="/assets/icons/checkpoint-icone-user-ativo-menta.svg" alt="">
+                    <img class="icon-active" src="assets/icons/checkpoint-icone-user-ativo-menta.svg" alt="">
                     <p>Meu Perfil</p>
                 </a>
             </div>
@@ -55,7 +53,7 @@
     </header>
 
     <main class="container px-lg">
-        <div class="catalogo-jogos">
+        <div id="tela-catalogo" class="catalogo-jogos">
             <section class="banner green-radial">
                 <div class="text">
                     <div class="notice">
@@ -82,7 +80,10 @@
                     <div class="search-filters">
                         <div class="game-name grid">
                             <label for="search">Nome do jogo</label>
-                            <input id="search" name="search" type="search" placeholder="Buscar por título...">
+                            <div class="search-field">
+                                <img src="assets/icons/checkpoint-icone-search.svg" alt="ícone de lupa">
+                                <input id="search" name="search" type="search" placeholder="Buscar por título...">
+                            </div>
                         </div>
 
                         <div class="genre-filter grid">
@@ -99,7 +100,7 @@
                             </select>
                         </div>
 
-                        <button class="btn gap-.5 px-sm">
+                        <button class="btn gap-.5 px-sm" type="button">
                             <img src="assets/icons/checkpoint-icone-filter.svg" alt="ícone de filtros">
                             <p>Limpar filtros</p>
                         </button>
@@ -208,7 +209,7 @@
             </section>
         </div>
 
-        <div class="meus-registros">
+        <div id="tela-registros" class="meus-registros">
             <section class="register-banner">
                 <div class="notice">
                     <img src="assets/icons/checkpoint-icone-book.svg" alt="ícone de livro">
@@ -255,7 +256,7 @@
             </div>
 
             <div class="found">
-                <p>2 registros &bull; Dados desta sessão</p>
+                <p>2 registros</p>
             </div>
 
             <div class="articles">
@@ -280,7 +281,7 @@
                         </div>
 
                         <div class="score">
-                            <img src="/assets/icons/checkpoint-icone-star.svg" alt="ícone de estrela">
+                            <img src="assets/icons/checkpoint-icone-star.svg" alt="ícone de estrela">
                             <p><span>9</span>/10</p>
                         </div>
                     </div>
@@ -314,7 +315,7 @@
             </div>
         </div>
 
-        <div class="meu-perfil">
+        <div id="tela-perfil" class="meu-perfil">
             <section class="banner-perfil">
                 <div class="text">
                     <div class="notice">
@@ -333,14 +334,14 @@
 
                     <h3>Seu perfil começa aqui</h3>
 
-                    <p>Entre para editar seu peril e ver as estatísticas dos seus registros</p>
+                    <p>Entre para editar seu perfil e ver as estatísticas dos seus registros</p>
 
                     <button class="btn gap-.5 px-sm py-sm">
                         Entrar / Cadastrar
                     </button>
                 </div>
 
-                <div class="login">
+                <div class="login hidden">
                     <div class="user-info">
                         <div class="profile">
                             <div class="user-pfp"></div>

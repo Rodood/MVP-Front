@@ -75,3 +75,23 @@ a {
     text-decoration: none;
     color: inherit;
 }
+
+.empty-state {
+    display: grid;
+    justify-items: center;
+    gap: .75rem;
+    border: 1px dashed var(--stroke-color);
+    border-radius: .75rem;
+
+    padding: 3rem 1.25rem;
+
+    img {
+        background-color: var(--hover-color);
+        border-radius: .75rem;
+        padding: .5rem;
+    }
+
+    p {
+        font-size: var(--fs-sm);
+    }
+}

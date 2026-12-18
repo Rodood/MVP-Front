@@ -1,9 +1,11 @@
+.holder {
+    padding-bottom: 3.5rem;
+}
+
 .games {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     gap: 1.25rem;
-
-    padding-bottom: 3.5rem;
 }
 
 .gamecard {
@@ -46,7 +48,12 @@
     }
 
     h3 {
-        margin-right: 65%;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        padding-right: 5rem;
+        text-align: left;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
     }
 }
 

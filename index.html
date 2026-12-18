@@ -9,7 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+        rel="stylesheet">
 </head>
 
 <body>
@@ -23,20 +25,20 @@
             </div>
 
             <div class="user-sections flex gap-.5 fw-600">
-                <a href="#" class="flex items-center gap-.5 px-sm py-sm">
+                <a href="#" class="flex items-center gap-.5 px-sm py-sm active" data-tela="tela-catalogo">
                     <img class="icon-default" src="assets/icons/checkpoint-icone-grid.svg"
                         alt="Imagem de itens enfileirados">
                     <img class="icon-active" src="assets/icons/checkpoint-icone-grid-selecionado-menta.svg" alt="">
                     <p>Catálogo de Jogos</p>
                 </a>
 
-                <a href="#" class="flex items-center gap-.5 px-sm py-sm">
+                <a href="#" class="flex items-center gap-.5 px-sm py-sm" data-tela="tela-registros">
                     <img class="icon-default" src="assets/icons/checkpoint-icone-book.svg" alt="Imagem de livro">
                     <img class="icon-active" src="assets/icons/checkpoint-icone-book-ativo-menta.svg" alt="">
                     <p>Meus Registros</p>
                 </a>
 
-                <a href="#" class="flex items-center gap-.5 px-sm py-sm">
+                <a href="#" class="flex items-center gap-.5 px-sm py-sm" data-tela="tela-perfil">
                     <img class="icon-default" src="assets/icons/checkpoint-icone-user.svg" alt="Imagem de uma pessoa">
                     <img class="icon-active" src="assets/icons/checkpoint-icone-user-ativo-menta.svg" alt="">
                     <p>Meu Perfil</p>
@@ -44,9 +46,16 @@
             </div>
 
             <div class="login-signup">
-                <button class="btn gap-.5 px-sm py-sm">
+                <button id="login-signup" class="btn gap-.5 px-sm py-sm">
                     <img src="assets/icons/checkpoint-icone-login.svg" alt="Imagem de Login/Cadastro">
                     <p>Entrar/Cadastrar</p>
+                </button>
+            </div>
+
+            <div class="user hidden">
+                <button id="profile-btn" class="btn gap-.5 px-sm py-sm" data-tela="tela-perfil">
+                    <img src="assets/icons/checkpoint-icone-user.svg" alt="Imagem de uma pessoa">
+                    <p class="username"></p>
                 </button>
             </div>
         </div>
@@ -76,9 +85,9 @@
                     </div>
                 </div>
 
-                <form class="search" role="search" action="#">
+                <form id="search-form" class="search" role="search" action="#">
                     <div class="search-filters">
-                        <div class="game-name grid">
+                        <div class="search-name grid">
                             <label for="search">Nome do jogo</label>
                             <div class="search-field">
                                 <img src="assets/icons/checkpoint-icone-search.svg" alt="ícone de lupa">
@@ -100,14 +109,14 @@
                             </select>
                         </div>
 
-                        <button class="btn gap-.5 px-sm" type="button">
+                        <button class="btn gap-.5 px-sm clear-filter" type="button">
                             <img src="assets/icons/checkpoint-icone-filter.svg" alt="ícone de filtros">
                             <p>Limpar filtros</p>
                         </button>
                     </div>
 
                     <div class="results">
-                        <p><span>6 jogos</span> encontrados</p>
+                        <p><span id="results-count">6 jogos</span> encontrados</p>
 
                         <div class="order">
                             <label for="order-by">Ordenar:</label>
@@ -118,13 +127,13 @@
                     </div>
                 </form>
 
-                <div class="games">
+                <template id="modelo-card">
                     <div class="gamecard">
                         <button class="game-info">
                             <div>
                                 <img src="assets/icons/checkpoint-icone-arrow.svg" alt="">
                             </div>
-                            <h3>Hollow Knight</h3>
+                            <h3 class="game-name">Hollow Knight</h3>
                         </button>
 
                         <div class="info">
@@ -133,26 +142,6 @@
                                     <img src="assets/icons/checkpoint-icone-calendar.svg" alt="ícone de calendário">
                                     <span class="calendar">24/02/2017</span>
                                 </div>
-                                <div class="studio">
-                                    <img src="assets/icons/checkpoint-icone-studio.svg" alt="ícone de estudio">
-                                    <span class="studio-name">Team Cherry</span>
-                                </div>
-                            </div>
-
-                            <div class="genre-tags">
-                                <div class="tag">
-                                    Metroidvania
-                                </div>
-                                <div class="tag">
-                                    Ação
-                                </div>
-                            </div>
-
-                            <div class="platform-tags">
-                                <div class="tag">PC</div>
-                                <div class="tag">Switch</div>
-                                <div class="tag">PS4</div>
-                                <div class="tag">Xbox One</div>
                             </div>
 
                             <div class="divider"></div>
@@ -163,53 +152,28 @@
                             </button>
                         </div>
                     </div>
-                    <div class="gamecard">
-                        <button class="game-info">
-                            <img src="assets/icons/checkpoint-icone-arrow.svg" alt="">
-                            <h3>Hollow Knight</h3>
+                </template>
+
+                <div class="holder">
+                    <div class="games"></div>
+
+                    <div id="empty-games" class="empty-state hidden">
+                        <img src="assets/icons/checkpoint-icone-search.svg" alt="ícone de lupa">
+
+                        <h3>Nenhum jogo encontrado</h3>
+
+                        <p>Tente outro título ou altere os filtros de gênero e plataforma.</p>
+
+                        <button class="btn gap-.5 px-sm py-sm clear-filter" type="button">
+                            Limpar filtros
                         </button>
-
-                        <div class="info">
-                            <div class="general">
-                                <div class="date">
-                                    <img src="assets/icons/checkpoint-icone-calendar.svg" alt="ícone de calendário">
-                                    <span class="calendar">24/02/2017</span>
-                                </div>
-                                <div class="studio">
-                                    <img src="assets/icons/checkpoint-icone-studio.svg" alt="ícone de estudio">
-                                    <span class="studio-name">Team Cherry</span>
-                                </div>
-                            </div>
-
-                            <div class="genre-tags">
-                                <div class="tag">
-                                    Metroidvania
-                                </div>
-                                <div class="tag">
-                                    Ação
-                                </div>
-                            </div>
-
-                            <div class="platform-tags">
-                                <div class="tag">PC</div>
-                                <div class="tag">Switch</div>
-                                <div class="tag">PS4</div>
-                                <div class="tag">Xbox One</div>
-                            </div>
-
-                            <div class="divider"></div>
-
-                            <button class="register">
-                                <img src="assets/icons/checkpoint-icone-plus-escuro.svg" alt="ícone de adicionar">
-                                Registrar Jogo
-                            </button>
-                        </div>
                     </div>
                 </div>
+
             </section>
         </div>
 
-        <div id="tela-registros" class="meus-registros">
+        <div id="tela-registros" class="meus-registros hidden">
             <section class="register-banner">
                 <div class="notice">
                     <img src="assets/icons/checkpoint-icone-book.svg" alt="ícone de livro">
@@ -315,7 +279,7 @@
             </div>
         </div>
 
-        <div id="tela-perfil" class="meu-perfil">
+        <div id="tela-perfil" class="meu-perfil hidden">
             <section class="banner-perfil">
                 <div class="text">
                     <div class="notice">
@@ -329,14 +293,14 @@
             </section>
 
             <section class="perfil">
-                <div class="empty-login">
+                <div id="empty-profile" class="empty-state">
                     <img src="assets/icons/checkpoint-icone-user-ativo-menta.svg" alt="ícone de pessoa">
 
                     <h3>Seu perfil começa aqui</h3>
 
                     <p>Entre para editar seu perfil e ver as estatísticas dos seus registros</p>
 
-                    <button class="btn gap-.5 px-sm py-sm">
+                    <button class="btn gap-.5 px-sm py-sm login-signup">
                         Entrar / Cadastrar
                     </button>
                 </div>
@@ -364,7 +328,7 @@
                         </div>
                     </div>
 
-                    <button class="btn gap-.5 px-sm py-sm">
+                    <button class="btn gap-.5 px-sm py-sm exit-btn" type="button">
                         <img src="assets/icons/checkpoint-icone-login.svg" alt="ícone de Sair">
                         Sair
                     </button>
@@ -372,6 +336,77 @@
             </section>
         </div>
     </main>
+
+    <dialog id="login">
+        <h2>Acesse o Katalog</h2>
+        <button id="fechar-login" type="button">X</button>
+
+        <button class="form-btn active" type="button" data-aba="form-login">Login</button>
+        <button class="form-btn" type="button" data-aba="form-signup">Cadastrar</button>
+
+        <form id="form-login">
+            <p class="form-error"></p>
+            <div class="email-field">
+                <label for="email-login">E-mail</label>
+                <input type="email" id="email-login" name="email-login" placeholder="abc@abc.com">
+            </div>
+
+            <div class="password-field">
+                <label for="password-login">Senha</label>
+                <input type="password" id="password-login" name="password-login">
+            </div>
+
+            <button type="submit">
+                Entrar
+            </button>
+        </form>
+
+        <form id="form-signup" class="hidden">
+            <p class="form-error"></p>
+            <div class="email-field">
+                <label for="email-signup">E-mail</label>
+                <input type="email" id="email-signup" name="email-signup" placeholder="abc@abc.com">
+            </div>
+
+            <div class="username-field">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" minlength="3" maxlength="18">
+            </div>
+
+            <div class="password-field">
+                <label for="password-signup">Senha</label>
+                <input type="password" id="password-signup" name="password-signup">
+            </div>
+
+            <div class="birth-date-field">
+                <label for="birth-date">Data de Nascimento</label>
+                <input type="date" name="birth-date" id="birth-date">
+            </div>
+
+            <button type="submit">
+                Criar conta
+            </button>
+        </form>
+
+    </dialog>
+
+    <dialog id="registro">
+
+        <h2>Criar Registro</h2>
+        <p id="game-title"></p>
+
+        <button class="fechar-registro" type="button">X</button>
+
+        <form id="register-form">
+            <p class="form-error"></p>
+            <label for="game-platforms">Plataformas:</label>
+            <select name="game-platforms" id="game-platforms">
+            </select>
+        </form>
+
+        <button class="fechar-registro" type="button">Cancelar</button>
+    </dialog>
+
     <script src="scripts/main.js"></script>
 </body>
 

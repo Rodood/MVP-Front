@@ -3,26 +3,6 @@
     margin-bottom: 3.5rem;
 }
 
-.empty-login {
-    display: grid;
-    justify-items: center;
-    gap: .75rem;
-    border: 1px dashed var(--stroke-color);
-    border-radius: .75rem;
-
-    padding: 3rem 1.25rem;
-
-    img {
-        background-color: var(--hover-color);
-        border-radius: .75rem;
-        padding: .5rem;
-    }
-
-    p {
-        font-size: var(--fs-sm);
-    }
-}
-
 .login {
     border: 1px solid var(--stroke-color);
     border-radius: .75rem;

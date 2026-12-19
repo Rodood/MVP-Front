@@ -8,10 +8,12 @@ const forms = [document.querySelector("#form-login"), document.querySelector("#f
 
 const loginPopup = document.querySelector("#login");
 const registerPopup = document.querySelector("#registro");
+const deletePopup = document.querySelector("#delete");
 
 const scoreSlider = document.querySelector(".score-slider input");
 const noScore = document.querySelector("#no-score")
 const saveRegisterBtn = document.querySelector(".salvar-registro");
+const deleteBtn = document.querySelector(".deletar");
 
 const statusValidos = {
     quero_jogar: "Quero Jogar", 
@@ -32,6 +34,8 @@ try {
 }
 
 let currentStatus="";
+
+let registerBeingEdited = null;
 
 searchForm.addEventListener("submit", (evento) => {
     evento.preventDefault();
@@ -118,25 +122,39 @@ document.querySelectorAll(".status").forEach((botao) => {
 saveRegisterBtn.addEventListener("click", (evento) => {
     evento.preventDefault();
 
-    const register = { 
-        jogo_id: Number(registerPopup.dataset.id),
-        plataforma_id: Number(document.querySelector("#game-platforms").value),
-        status: document.querySelector("#game-status").value,
+    if (registerPopup.dataset.modo == "editar"){
+        const changes = editRegister();
+
+        if(changes === null) return;
+
+        if (Object.keys(changes).length === 0){
+            document.querySelector("#register-form .form-error").textContent = "Nenhuma alteração para salvar";
+            return;
+        }
+        updateRegister(Number(registerPopup.dataset.id), changes);
+    }
+    else{
+        const register = { 
+            jogo_id: Number(registerPopup.dataset.id),
+            plataforma_id: Number(document.querySelector("#game-platforms").value),
+            status: document.querySelector("#game-status").value,
+        }
+    
+        if (!noScore.checked)
+            register.nota = Number(scoreSlider.value);
+    
+        if (document.querySelector("#start-date-field").value)
+            register.data_inicio = document.querySelector("#start-date-field").value;
+    
+        if (document.querySelector("#end-date-field").value)
+            register.data_fim = document.querySelector("#end-date-field").value;
+    
+        if (document.querySelector("#detailed-review").value)
+            register.review = document.querySelector("#detailed-review").value;
+    
+        createRegister(register);
     }
 
-    if (!noScore.checked)
-        register.nota = Number(scoreSlider.value);
-
-    if (document.querySelector("#start-date-field").value)
-        register.data_inicio = document.querySelector("#start-date-field").value;
-
-    if (document.querySelector("#end-date-field").value)
-        register.data_fim = document.querySelector("#end-date-field").value;
-
-    if (document.querySelector("#detailed-review").value)
-        register.review = document.querySelector("#detailed-review").value;
-
-    createRegister(register);
 })
 
 scoreSlider.addEventListener("input", () => {
@@ -146,6 +164,55 @@ scoreSlider.addEventListener("input", () => {
 noScore.addEventListener("change", () => {
     scoreSlider.disabled = noScore.checked;
 })
+
+document.querySelectorAll(".fechar-delete").forEach((botao) =>{
+    botao.addEventListener("click", () =>{
+        deletePopup.close();
+    })
+})
+
+deleteBtn.addEventListener("click", () => {
+    deleteRegister(Number(deletePopup.dataset.id));
+})
+
+const editRegister = () => {
+    const registroOriginalDataInicio = registerBeingEdited.data_inicio ?? "";
+    const registroOriginalDataFim = registerBeingEdited.data_fim ?? "";
+    const novoRegistroDataInicio = document.querySelector("#start-date-field").value;
+    const novoRegistroDataFim = document.querySelector("#end-date-field").value;
+
+    document.querySelector("#register-form .form-error").textContent = "";
+
+    const mudancas = {};
+
+    if (document.querySelector("#game-status").value !== registerBeingEdited.status){
+        mudancas.status = document.querySelector("#game-status").value;
+    }
+    if(!noScore.checked && Number(scoreSlider.value) !== registerBeingEdited.nota)
+        mudancas.nota = Number(scoreSlider.value);
+    if(document.querySelector("#detailed-review").value !== (registerBeingEdited.review ?? ""))
+        mudancas.review = document.querySelector("#detailed-review").value;
+
+    if(novoRegistroDataInicio !== registroOriginalDataInicio) {
+        if(novoRegistroDataInicio === "") {
+            document.querySelector("#register-form .form-error").textContent = "Não é possível remover uma data";
+            return null;
+        }
+        else 
+            mudancas.data_inicio = novoRegistroDataInicio;
+    }
+
+    if (novoRegistroDataFim !== registroOriginalDataFim) {
+        if(novoRegistroDataFim === "") {
+            document.querySelector("#register-form .form-error").textContent = "Não é possível remover uma data";
+            return null;
+        }
+        else 
+            mudancas.data_fim = novoRegistroDataFim;
+    }
+
+    return mudancas;
+}
 
 const showScreen = (id) => {
     toHideList();
@@ -223,13 +290,27 @@ const insertGameList = (gameId, gameName, gameReleaseDate) => {
         else{
             document.querySelector("#register-form .form-error").textContent = "";
             registerPopup.dataset.id = gameId;
+            registerPopup.dataset.modo = "criar";
+            resetRegisterForm();
             registerPopup.showModal();
             getGame(gameId);
             document.querySelector("#game-title").textContent = gameName;
+            document.querySelector("#game-platforms").disabled = false;
+            document.querySelector("#registro h2").textContent = "Criar Registro";
         }
     });
 
     document.querySelector(".games").appendChild(copia);
+}
+
+const resetRegisterForm = () =>{
+    document.querySelector("#register-form .form-error").textContent = "";
+    document.querySelector("#register-form").reset();
+    scoreSlider.disabled = true;
+    scoreSlider.value = 0;
+    noScore.checked = true;
+    noScore.disabled = false
+    document.querySelector(".score-slider span").textContent = `${scoreSlider.value}/10`
 }
 
 const insertRegister = (register) => {
@@ -262,7 +343,60 @@ const insertRegister = (register) => {
 
     copia.querySelector(".review").dataset.id = register.id;
 
+    copia.querySelector(".delete-btn").addEventListener("click", () =>{
+        deletePopup.dataset.id = register.id;
+        document.querySelector("#delete .form-error").textContent = "";
+        deletePopup.showModal();
+    })
+
+    copia.querySelector(".edit-btn").addEventListener("click", () =>{
+        fillRegisterForm(register);
+
+        registerPopup.showModal();
+    })
+
     document.querySelector(".articles").appendChild(copia);
+}
+
+function fillRegisterForm(register) {
+    registerBeingEdited = register;
+    registerPopup.dataset.id = register.id;
+    registerPopup.dataset.modo = "editar";
+
+    document.querySelector("#registro h2").textContent = "Editar Registro";
+    document.querySelector("#game-title").textContent = register.jogo.nome;
+
+    document.querySelector("#game-platforms").textContent = "";
+
+    const opcao = document.createElement("option");
+    opcao.textContent = register.plataforma.nome;
+    opcao.value = register.plataforma.id;
+    document.querySelector("#game-platforms").appendChild(opcao);
+
+    document.querySelector("#game-platforms").disabled = true;
+
+    document.querySelector("#register-form .form-error").textContent = "";
+
+    document.querySelector("#game-status").value = register.status;
+
+    document.querySelector("#start-date-field").value = register.data_inicio;
+    document.querySelector("#end-date-field").value = register.data_fim;
+
+    document.querySelector("#detailed-review").value = register.review;
+    
+    document.querySelector(".score-slider span").textContent = `${register.nota ?? 0}/10`;
+    scoreSlider.value = register.nota ?? 0;
+
+    if (register.nota !== null) {
+        scoreSlider.disabled = false;
+        noScore.checked = false;
+        noScore.disabled = true;
+    }
+    else {
+        scoreSlider.disabled = true;
+        noScore.checked = true;
+        noScore.disabled = false;
+    }
 }
 
 const insertGenreList = (genreId, genreName) => {
@@ -555,6 +689,78 @@ const getRegisters = async () => {
     })
     .catch((error) => {
         console.error('Error:', error);
+    })
+}
+
+const deleteRegister = async(id) => {
+    const params = new URLSearchParams();
+    params.append("usuario_id", loggedUser.id)
+
+    const url = `${api_url}registros/${id}?${params}`;
+    deleteBtn.disabled = true;
+    fetch(url, {
+        method: 'delete',
+    })
+    .then((response) => {
+        return response.json().then((data) => {
+            if (response.ok){
+                getRegisters();
+                updateProfileStats();
+                deletePopup.close();
+            }
+            else {
+                if (response.status === 422){
+                    document.querySelector("#delete .form-error").textContent = "Verifique os dados informados";
+                }
+                else{
+                    document.querySelector("#delete .form-error").textContent = data.message;
+                }   
+            }
+        })
+    })
+    .catch ((error) => {
+        console.error('Error:', error);
+        document.querySelector("#delete .form-error").textContent = "Não foi possível excluir o registro.";
+    })
+    .finally(() => {
+        deleteBtn.disabled = false;
+    })
+}
+
+const updateRegister = async(id, changes) => {
+    const params = new URLSearchParams();
+    params.append("usuario_id", loggedUser.id)
+
+    const url = `${api_url}registros/${id}?${params}`;
+    saveRegisterBtn.disabled = true;
+    fetch(url, {
+        method: 'PATCH',
+        headers: { "Content-Type": "application/json"},
+        body: JSON.stringify(changes)
+    })
+    .then((response) => {
+        return response.json().then((data) => {
+            if(response.ok) {
+                registerPopup.close();
+                getRegisters();
+                updateProfileStats();
+            }
+            else {
+                if (response.status === 422){
+                    document.querySelector("#register-form .form-error").textContent = "Verifique os dados informados";
+                }
+                else{
+                    document.querySelector("#register-form .form-error").textContent = data.message;
+                }    
+            }
+        })
+    })
+    .catch((error) => {
+        console.error('Error:', error);
+        document.querySelector("#register-form .form-error").textContent = "Não foi possível salvar o registro.";
+    })
+    .finally(() => {
+        saveRegisterBtn.disabled = false;
     })
 }
 

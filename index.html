@@ -183,38 +183,38 @@
                 <h1>Meus Registros</h1>
                 <p>Acompanhe o que está jogando e relembre suas aventuras.</p>
 
-                <button class="register">
+                <button id="register-banner-btn" class="register">
                     <img src="assets/icons/checkpoint-icone-plus-escuro.svg" alt="ícone de adicionar">
                     Encontrar jogo para registrar
                 </button>
             </section>
 
             <div class="status-filters">
-                <button class="status">
+                <button id="status-all" class="status active" data-status="">
                     Todos
                 </button>
-                <button class="status">
+                <button class="status" data-status="quero_jogar">
                     Quero Jogar
                 </button>
-                <button class="status">
+                <button class="status" data-status="jogarei_depois">
                     Jogarei Depois
                 </button>
-                <button class="status">
+                <button class="status" data-status="jogando">
                     Jogando
                 </button>
-                <button class="status">
+                <button class="status" data-status="joguei">
                     Joguei
                 </button>
-                <button class="status">
+                <button class="status" data-status="zerei">
                     Zerei
                 </button>
-                <button class="status">
+                <button class="status" data-status="aposentei">
                     Aposentei
                 </button>
-                <button class="status">
+                <button class="status" data-status="guardei">
                     Guardei
                 </button>
-                <button class="status">
+                <button class="status" data-status="abandonei">
                     Abandonei
                 </button>
             </div>
@@ -223,7 +223,7 @@
                 <p>2 registros</p>
             </div>
 
-            <div class="articles">
+            <template id="modelo-registro">
                 <article class="review">
                     <div class="review-info">
                         <div class="game">
@@ -252,14 +252,17 @@
 
                     <div class="dates">
                         <div class="start-date">
-                            <span>Início:</span> 28/11/2026
+                            <span>Início:</span>
+                            <time class="start-value">28/11/2026</time>
                         </div>
                         <div class="end-date">
-                            <span>Fim:</span> 13/12/2026
+                            <span>Fim:</span>
+                            <time class="end-value">13/12/2026</time>
                         </div>
                     </div>
 
-                    <p>O combate faz cada tentativa valer a pena, mas foram os diálogos que me fizeram voltar ao
+                    <p class="review-template">O combate faz cada tentativa valer a pena, mas foram os diálogos que me
+                        fizeram voltar ao
                         Submundo.</p>
 
                     <div class="divider"></div>
@@ -276,7 +279,24 @@
                         </button>
                     </div>
                 </article>
-            </div>
+            </template>
+
+            
+            <div class="holder">
+                    <div class="articles"></div>
+
+                    <div id="empty-articles" class="empty-state hidden">
+                        <img src="assets/icons/checkpoint-icone-book-ativo-menta.svg" alt="ícone de livro">
+
+                        <h3>Nenhum registro por aqui</h3>
+
+                        <p>Você ainda não tem registros.</p>
+
+                        <button class="btn gap-.5 px-sm py-sm login-signup hidden" type="button">
+                            Entrar
+                        </button>
+                    </div>
+                </div>
         </div>
 
         <div id="tela-perfil" class="meu-perfil hidden">
@@ -322,9 +342,17 @@
                     </div>
 
                     <div class="user-register">
-                        <div class="data">
-                            <p class="number">2</p>
+                        <div id="stat-total" class="data">
+                            <p class="number">0</p>
                             <p class="data-number">Registros</p>
+                        </div>
+                        <div id="stat-finished" class="data">
+                            <p class="number">0</p>
+                            <p class="data-number">Jogos zerados</p>
+                        </div>
+                        <div id="stat-backlog" class="data">
+                            <p class="number">0</p>
+                            <p class="data-number">Backlog</p>
                         </div>
                     </div>
 
@@ -399,12 +427,52 @@
 
         <form id="register-form">
             <p class="form-error"></p>
-            <label for="game-platforms">Plataformas:</label>
-            <select name="game-platforms" id="game-platforms">
-            </select>
+
+            <div class="game-platform-field">
+                <label for="game-platforms">Plataformas:</label>
+                <select name="game-platforms" id="game-platforms"></select>
+            </div>
+
+            <div class="status-field">
+                <label for="game-status">Status</label>
+                <select name="game-status" id="game-status">
+                    <option value="quero_jogar">Quero Jogar</option>
+                    <option value="jogarei_depois">Jogarei Depois</option>
+                    <option value="jogando">Jogando</option>
+                    <option value="joguei">Joguei</option>
+                    <option value="zerei">Zerei</option>
+                    <option value="aposentei">Aposentei</option>
+                    <option value="guardei">Guardei</option>
+                    <option value="abandonei">Abandonei</option>
+                </select>
+            </div>
+
+            <div class="score-field">
+                <label for="no-score">Sem nota</label>
+                <input type="checkbox" name="no-score" id="no-score" checked>
+                <div class="score-slider">
+                    <span>0/10</span>
+                    <label for="slider">Nota</label>
+                    <input id="slider" type="range" min="0" max="10" step="1" value="0" disabled>
+                </div>
+            </div>
+
+            <div class="dates-fields">
+                <label for="start-date-field">Início</label>
+                <input type="date" name="start-date-field" id="start-date-field">
+                <label for="end-date-field">Fim</label>
+                <input type="date" name="end-date-field" id="end-date-field">
+            </div>
+
+            <div class="review-field">
+                <label for="detailed-review">Review</label>
+                <textarea name="detailed-review" id="detailed-review" placeholder="O que achou do jogo?"></textarea>
+            </div>
+
+            <button class="salvar-registro" type="submit">Salvar</button>
+            <button class="fechar-registro" type="button">Cancelar</button>
         </form>
 
-        <button class="fechar-registro" type="button">Cancelar</button>
     </dialog>
 
     <script src="scripts/main.js"></script>

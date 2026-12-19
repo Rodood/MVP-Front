@@ -9,12 +9,29 @@ const forms = [document.querySelector("#form-login"), document.querySelector("#f
 const loginPopup = document.querySelector("#login");
 const registerPopup = document.querySelector("#registro");
 
+const scoreSlider = document.querySelector(".score-slider input");
+const noScore = document.querySelector("#no-score")
+const saveRegisterBtn = document.querySelector(".salvar-registro");
+
+const statusValidos = {
+    quero_jogar: "Quero Jogar", 
+    jogarei_depois: "Jogarei Depois", 
+    jogando: "Jogando", 
+    joguei: "Joguei",
+    zerei: "Zerei", 
+    aposentei: "Aposentei", 
+    guardei: "Guardei", 
+    abandonei: "Abandonei"
+};
+
 let loggedUser = null;
 try {
     loggedUser = JSON.parse(localStorage.getItem("user"));
 } catch (error) {
     console.error(error);
 }
+
+let currentStatus="";
 
 searchForm.addEventListener("submit", (evento) => {
     evento.preventDefault();
@@ -86,6 +103,50 @@ document.querySelectorAll(".fechar-registro").forEach((botao) => {
     })
 })
 
+document.querySelector("#register-banner-btn").addEventListener("click", (evento) => {
+    evento.preventDefault();
+    showScreen("tela-catalogo");
+})
+
+document.querySelectorAll(".status").forEach((botao) => {
+    botao.addEventListener("click", (evento) => {
+        evento.preventDefault();
+        changeFilter(botao);
+    })
+})
+
+saveRegisterBtn.addEventListener("click", (evento) => {
+    evento.preventDefault();
+
+    const register = { 
+        jogo_id: Number(registerPopup.dataset.id),
+        plataforma_id: Number(document.querySelector("#game-platforms").value),
+        status: document.querySelector("#game-status").value,
+    }
+
+    if (!noScore.checked)
+        register.nota = Number(scoreSlider.value);
+
+    if (document.querySelector("#start-date-field").value)
+        register.data_inicio = document.querySelector("#start-date-field").value;
+
+    if (document.querySelector("#end-date-field").value)
+        register.data_fim = document.querySelector("#end-date-field").value;
+
+    if (document.querySelector("#detailed-review").value)
+        register.review = document.querySelector("#detailed-review").value;
+
+    createRegister(register);
+})
+
+scoreSlider.addEventListener("input", () => {
+    document.querySelector(".score-slider span").textContent = `${scoreSlider.value}/10`;
+})
+
+noScore.addEventListener("change", () => {
+    scoreSlider.disabled = noScore.checked;
+})
+
 const showScreen = (id) => {
     toHideList();
     document.querySelectorAll(".user-sections a").forEach((btn) => {
@@ -120,6 +181,27 @@ const toHideForms = () => {
     });
 }
 
+const changeFilter = (botao) => {
+    activeFilter(botao);
+    currentStatus = botao.dataset.status;
+    getRegisters();
+}
+
+function activeFilter(botao) {
+    document.querySelectorAll(".status").forEach((btn) => {
+        btn.classList.remove("active");
+    });
+    botao.classList.add("active");
+}
+
+function formatDate(gameReleaseDate) {
+    const partes = gameReleaseDate.split("-");
+    const dia = partes[2];
+    const mes = partes[1];
+    const ano = partes[0];
+    return `${dia}/${mes}/${ano}`;
+}
+
 const insertGameList = (gameId, gameName, gameReleaseDate) => {
     const molde = document.querySelector("#modelo-card");
     const copia = molde.content.cloneNode(true);
@@ -128,11 +210,7 @@ const insertGameList = (gameId, gameName, gameReleaseDate) => {
 
     if (gameReleaseDate)
     {
-        const partes = gameReleaseDate.split("-");
-        const dia = partes[2];
-        const mes = partes[1];
-        const ano = partes[0];
-        copia.querySelector(".calendar").textContent = `${dia}/${mes}/${ano}`;
+        copia.querySelector(".calendar").textContent = formatDate(gameReleaseDate);
     }
     else{
         copia.querySelector(".calendar").textContent = "—";
@@ -143,7 +221,7 @@ const insertGameList = (gameId, gameName, gameReleaseDate) => {
     copia.querySelector(".register").addEventListener("click", () => {
         if(loggedUser === null) loginPopup.showModal();
         else{
-            document.querySelector("#form-signup .form-error").textContent = "";
+            document.querySelector("#register-form .form-error").textContent = "";
             registerPopup.dataset.id = gameId;
             registerPopup.showModal();
             getGame(gameId);
@@ -152,6 +230,39 @@ const insertGameList = (gameId, gameName, gameReleaseDate) => {
     });
 
     document.querySelector(".games").appendChild(copia);
+}
+
+const insertRegister = (register) => {
+    const molde = document.querySelector("#modelo-registro");
+    const copia = molde.content.cloneNode(true);
+    
+    copia.querySelector("h2").textContent = register.jogo.nome;
+    copia.querySelector(".platform-tags .tag").textContent = register.plataforma.nome;
+    copia.querySelector(".status-tag .tag").textContent = statusValidos[register.status] ?? register.status;
+
+    if(register.nota !== null)
+        copia.querySelector(".score span").textContent = register.nota;
+    else
+        copia.querySelector(".score").classList.add("hidden");
+
+    if(register.review)
+        copia.querySelector(".review-template").textContent = register.review;
+    else
+        copia.querySelector(".review-template").classList.add("hidden");
+
+    if(register.data_inicio)
+        copia.querySelector(".start-value").textContent = formatDate(register.data_inicio);
+    else
+        copia.querySelector(".start-value").textContent = "—";
+
+    if(register.data_fim)
+        copia.querySelector(".end-value").textContent = formatDate(register.data_fim);
+    else
+        copia.querySelector(".end-value").textContent = "—";
+
+    copia.querySelector(".review").dataset.id = register.id;
+
+    document.querySelector(".articles").appendChild(copia);
 }
 
 const insertGenreList = (genreId, genreName) => {
@@ -187,7 +298,7 @@ const insertPlatformListByName = (platformId, platformName) => {
 }
 
 const insertPlatformListById = (platforms) => {
-    document.querySelector("#game-platforms").textContent = "";
+    
     platforms.forEach(platform => {
     const opcao = document.createElement("option");
         opcao.textContent = platform.nome;
@@ -249,7 +360,7 @@ const getGamesList = async () => {
 
 const getGame = async (id) => {
     const url = `${api_url}jogos/${id}`;
-
+    document.querySelector("#game-platforms").textContent = "";
     fetch(url, {
         method: 'get',
     })
@@ -269,6 +380,7 @@ const getGame = async (id) => {
     })
     .catch((error) => {
         console.error(error);
+        document.querySelector("#register-form .form-error").textContent = "Não foi possível carregar as plataformas";
     })
 }
 
@@ -356,6 +468,132 @@ const userSignup = async (email, username, password, birthdate) => {
      })
 }
 
+const createRegister = async (register) => {
+    const url = `${api_url}registros?usuario_id=${loggedUser.id}`
+    saveRegisterBtn.disabled = true;
+    fetch(url,{
+        method: 'post',
+        headers: { "Content-Type": "application/json"},
+        body: JSON.stringify(register)
+    })
+    .then((response) => {
+        return response.json().then((data) => {
+            if (response.ok) {
+                document.querySelector("#register-form .form-error").textContent = "";
+                registerPopup.close();
+                document.querySelector("#register-form").reset();
+                scoreSlider.disabled = true;
+                document.querySelector(".score-slider span").textContent = `${scoreSlider.value}/10`
+                getRegisters();
+                updateProfileStats();
+            }
+            else {
+                if (response.status === 422){
+                    document.querySelector("#register-form .form-error").textContent = "Verifique os dados informados";
+                }
+                else
+                    document.querySelector("#register-form .form-error").textContent = data.message;
+            }
+        });
+    })
+    .catch((error) => {
+        console.error('Error:', error);
+        document.querySelector("#register-form .form-error").textContent = "Não foi possível criar o registro."
+    })
+    .finally(() => {
+        saveRegisterBtn.disabled = false;
+    });
+}
+
+const getRegisters = async () => {
+    const params = new URLSearchParams();
+    params.append("usuario_id", loggedUser.id)
+    if (currentStatus) params.append("status", currentStatus);
+
+    const url = `${api_url}registros?${params}`;
+    fetch(url, {
+        method: 'get',
+    })
+    .then((response) => {
+        return response.json().then((data) => {
+            document.querySelector(".articles").textContent = "";
+
+            if(response.ok){
+                data.registros.forEach(registro => insertRegister(registro))
+                
+                const total = data.registros.length
+                const text = total === 1 ? "1 registro" : `${total} registros`;
+                document.querySelector(".found p").textContent = text;
+
+                if (total === 0){
+                    document.querySelector("#empty-articles").classList.remove("hidden");
+                    document.querySelector("#empty-articles .login-signup").classList.add("hidden");
+
+                    if(currentStatus){
+                        document.querySelector("#empty-articles p").textContent = "Você ainda não tem registros com esse status";
+                    }
+                    else
+                        document.querySelector("#empty-articles p").textContent = "Você ainda não tem registros";
+                }
+                else {
+                    document.querySelector("#empty-articles").classList.add("hidden");
+                    document.querySelector("#empty-articles .login-signup").classList.add("hidden");
+                    document.querySelector("#empty-articles p").textContent = "";
+                }
+            }
+            else {
+                if (response.status === 422){
+                    document.querySelector("#empty-articles").classList.remove("hidden");
+                    document.querySelector("#empty-articles p").textContent = "Verifique os dados informados";
+                }
+                else{
+                    document.querySelector("#empty-articles").classList.remove("hidden");
+                    document.querySelector("#empty-articles p").textContent = data.message;
+                }    
+            }
+        })
+    })
+    .catch((error) => {
+        console.error('Error:', error);
+    })
+}
+
+const updateProfileStats = () => {
+    const url = `${api_url}registros?usuario_id=${loggedUser.id}`;
+     fetch(url, {
+        method: 'get',
+    })
+    .then((response) => {
+        return response.json().then((data) => {
+            document.querySelector(".articles").textContent = "";
+
+            if(response.ok){
+                data.registros.forEach(registro => insertRegister(registro))
+                
+                const total = data.registros.length
+                const totalBeaten = data.registros.filter((registro) => registro.status === "zerei").length;
+                const totalBacklog = data.registros.filter((registro) => registro.status === "quero_jogar").length;
+                const totalText = total === 1 ? "Registro" : "Registros";
+                const beatenText = total === 1 ? "Jogo zerado" : "Jogos zerados";
+
+                document.querySelector("#stat-total .number").textContent = total;
+                document.querySelector("#stat-total .data-number").textContent = totalText;
+                document.querySelector("#stat-finished .number").textContent = totalBeaten;
+                document.querySelector("#stat-finished .data-number").textContent = beatenText;
+                document.querySelector("#stat-backlog .number").textContent = totalBacklog;
+            }
+            else {
+                document.querySelector("#stat-total .number").textContent = "—"; 
+                document.querySelector("#stat-finished .number").textContent = "—"; 
+                document.querySelector("#stat-backlog .number").textContent = "—"; 
+            }
+        })
+    })
+    .catch((error) => {
+        console.error('Error:', error);
+    })
+}
+
 const defineUser = (user) => {
     const login = document.querySelector(".login")
     const username = document.querySelectorAll(".username")
@@ -375,6 +613,18 @@ const defineUser = (user) => {
         username.forEach((name) => {
             name.textContent = "";
         })
+        document.querySelector(".articles").textContent = "";
+        document.querySelector(".found p").textContent = "0 registros";
+        
+        document.querySelector("#empty-articles").classList.remove("hidden");
+        document.querySelector("#empty-articles .login-signup").classList.remove("hidden");
+        document.querySelector("#empty-articles p").textContent = "Entre para ver seus registros";
+        currentStatus = "";
+        activeFilter(document.querySelector("#status-all"));
+
+        document.querySelector("#stat-total .number").textContent = "0"; 
+        document.querySelector("#stat-finished .number").textContent = "0"; 
+        document.querySelector("#stat-backlog .number").textContent = "0"; 
     }
     else {
         login.classList.remove("hidden");
@@ -385,6 +635,8 @@ const defineUser = (user) => {
         username.forEach((name) => {
             name.textContent = loggedUser.username;
         })
+        getRegisters();
+        updateProfileStats();
     }
 }
 
@@ -392,3 +644,4 @@ getGamesList()
 getGenreList()
 getPlatformList()
 defineUser(loggedUser)
+

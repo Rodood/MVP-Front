@@ -9,11 +9,14 @@ const forms = [document.querySelector("#form-login"), document.querySelector("#f
 const loginPopup = document.querySelector("#login");
 const registerPopup = document.querySelector("#registro");
 const deletePopup = document.querySelector("#delete");
+const editProfilePopup = document.querySelector("#profile-edit");
+const deleteProfilePopup = document.querySelector("#delete-profile");
 
 const scoreSlider = document.querySelector(".score-slider input");
 const noScore = document.querySelector("#no-score")
 const saveRegisterBtn = document.querySelector(".salvar-registro");
 const deleteBtn = document.querySelector(".deletar");
+const deleteUserBtn = document.querySelector(".confirmar-deletar-conta");
 
 const statusValidos = {
     quero_jogar: "Quero Jogar", 
@@ -173,6 +176,33 @@ document.querySelectorAll(".fechar-delete").forEach((botao) =>{
 
 deleteBtn.addEventListener("click", () => {
     deleteRegister(Number(deletePopup.dataset.id));
+})
+
+document.querySelector("#edit-profile-btn").addEventListener("click", () => {
+    document.querySelector("#change-email").value = loggedUser.email;
+    document.querySelector("#change-username").value = loggedUser.username;
+    document.querySelector("#change-birth-date").value = loggedUser.data_nascimento;
+    editProfilePopup.showModal();
+})
+
+document.querySelector(".fechar-profile-edit").addEventListener("click", () => {
+    editProfilePopup.close();
+})
+
+document.querySelector(".deletar-conta").addEventListener("click", () => {
+    editProfilePopup.close();
+    document.querySelector("#delete-profile .form-error").textContent = "";
+    deleteProfilePopup.showModal();
+})
+
+document.querySelectorAll(".fechar-delete-profile").forEach((botao) =>{
+    botao.addEventListener("click", () =>{
+        deleteProfilePopup.close();
+    })
+})
+
+deleteUserBtn.addEventListener("click", () => {
+    deleteUser();
 })
 
 const editRegister = () => {
@@ -600,6 +630,47 @@ const userSignup = async (email, username, password, birthdate) => {
      .catch((error) => {
         console.error('Error:', error);
      })
+}
+
+const deleteUser = async() => {
+    const params = new URLSearchParams();
+    params.append("usuario_id", loggedUser.id)
+
+    const url = `${api_url}usuarios/${loggedUser.id}?${params}`;
+    deleteUserBtn.disabled = true;
+    fetch(url, {
+        method: 'delete',
+    })
+    .then((response) => {
+        return response.json().then((data) => {
+            if (response.ok){
+                try{
+                    localStorage.removeItem("user");
+                }
+                catch(error) {
+                    console.error('Error:', error);
+                }
+
+                defineUser(null);
+                deleteProfilePopup.close();
+            }
+            else {
+                if (response.status === 422){
+                    document.querySelector("#delete-profile .form-error").textContent = "Verifique os dados informados";
+                }
+                else{
+                    document.querySelector("#delete-profile .form-error").textContent = data.message;
+                }   
+            }
+        })
+    })
+    .catch ((error) => {
+        console.error('Error:', error);
+        document.querySelector("#delete-profile .form-error").textContent = "Não foi possível excluir o usuário.";
+    })
+    .finally(() => {
+        deleteUserBtn.disabled = false;
+    })
 }
 
 const createRegister = async (register) => {

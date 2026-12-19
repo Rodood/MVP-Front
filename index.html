@@ -393,22 +393,22 @@
             <p class="form-error"></p>
             <div class="email-field">
                 <label for="email-signup">E-mail</label>
-                <input type="email" id="email-signup" name="email-signup" placeholder="abc@abc.com">
+                <input type="email" id="email-signup" name="email-signup" placeholder="abc@abc.com" required>
             </div>
 
             <div class="username-field">
                 <label for="username">Username</label>
-                <input type="text" id="username" name="username" minlength="3" maxlength="18">
+                <input type="text" id="username" name="username" minlength="3" maxlength="18" required>
             </div>
 
             <div class="password-field">
                 <label for="password-signup">Senha</label>
-                <input type="password" id="password-signup" name="password-signup">
+                <input type="password" id="password-signup" name="password-signup" required>
             </div>
 
             <div class="birth-date-field">
                 <label for="birth-date">Data de Nascimento</label>
-                <input type="date" name="birth-date" id="birth-date">
+                <input type="date" name="birth-date" id="birth-date" required>
             </div>
 
             <button type="submit">
@@ -491,7 +491,7 @@
         <button class="fechar-profile-edit" type="button">X</button>
 
         <p class="form-error"></p>
-        <form id="profile-edit=form">
+        <form id="profile-edit-form">
             <div class="email-field">
                 <label for="change-email">E-mail</label>
                 <input type="email" id="change-email" name="change-email" placeholder="abc@abc.com">
@@ -510,6 +510,17 @@
             <button class="salvar-profile-edit" type="button">Salvar perfil</button>
             <button class="deletar-conta" type="button">Excluir Conta</button>
         </form>
+    </dialog>
+
+    <dialog id="delete-profile">
+        <h2>Excluir conta?</h2>
+        <button class="fechar-delete-profile" type="button">X</button>
+
+        <p id="aviso-conta">Seu perfil e todos os registros serão removidos. Esta ação não pode ser desfeita.</p>
+        <p class="form-error"></p>
+
+        <button class="fechar-delete-profile" type="button">Cancelar</button>
+        <button class="confirmar-deletar-conta" type="button">Excluir Conta</button>
     </dialog>
 
     <script src="scripts/main.js"></script>

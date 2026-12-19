@@ -565,16 +565,12 @@ const updateProfileStats = () => {
     })
     .then((response) => {
         return response.json().then((data) => {
-            document.querySelector(".articles").textContent = "";
-
             if(response.ok){
-                data.registros.forEach(registro => insertRegister(registro))
-                
                 const total = data.registros.length
                 const totalBeaten = data.registros.filter((registro) => registro.status === "zerei").length;
                 const totalBacklog = data.registros.filter((registro) => registro.status === "quero_jogar").length;
                 const totalText = total === 1 ? "Registro" : "Registros";
-                const beatenText = total === 1 ? "Jogo zerado" : "Jogos zerados";
+                const beatenText = totalBeaten === 1 ? "Jogo zerado" : "Jogos zerados";
 
                 document.querySelector("#stat-total .number").textContent = total;
                 document.querySelector("#stat-total .data-number").textContent = totalText;

@@ -9,7 +9,7 @@ Minha principal intenção com ele é também facilitar a vida dos usuários ao 
 ---
 ## Como executar
 
-O uso da API no repositório do back-end (link), cujo README explica como executá-la, e deve estar rodando em `http://127.0.0.1:5000/` para povoar o front.
+O uso da API no repositório do back-end [https://github.com/Rodood/MVP-Backend](https://github.com/Rodood/MVP-Backend), cujo README explica como executá-la, e deve estar rodando em `http://127.0.0.1:5000/` para povoar o front.
 
 Faça o download do projeto e abra o arquivo `index.html` no seu navegador. Caso tenha aberto o index antes de abrir a API, basta recarregar a página.
 

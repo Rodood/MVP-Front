@@ -51,6 +51,7 @@ document.querySelectorAll(".login-signup").forEach((botao) =>{
         document.querySelector("#form-login .form-error").textContent = "";
         document.querySelector("#form-signup .form-error").textContent = "";
         document.querySelector("#form-login").reset();
+        document.querySelector("#form-signup").reset();
     })
 })
 
@@ -82,6 +83,7 @@ document.querySelectorAll(".form-btn").forEach((botao) => {
         document.querySelector("#form-login .form-error").textContent = "";
         document.querySelector("#form-signup .form-error").textContent = "";
         document.querySelector("#form-login").reset();
+        document.querySelector("#form-signup").reset();
         showForm(botao.dataset.aba);
     })
 })
@@ -602,13 +604,13 @@ const getGame = async (id) => {
     .then((response) => {
         return response.json().then((data) => {
             if (response.ok) {
-                document.querySelector("#game-platforms").textContent = "";
-                if(id === Number(registerPopup.dataset.id))
+                if(id === Number(registerPopup.dataset.id)){
+                    document.querySelector("#game-platforms").textContent = "";
                     insertPlatformListById(data.plataformas);
-                else
-                    document.querySelector("#register-form .form-error").textContent = "Houve uma falha no carregamento.";
+                }
             }
             else {
+                document.querySelector("#game-platforms").textContent = "";
                 if (response.status === 422){
                     document.querySelector("#register-form .form-error").textContent = "Verifique os dados informados";
                 }
@@ -618,6 +620,7 @@ const getGame = async (id) => {
         })
     })
     .catch((error) => {
+        document.querySelector("#game-platforms").textContent = "";
         console.error(error);
         document.querySelector("#register-form .form-error").textContent = "Não foi possível carregar as plataformas";
     })

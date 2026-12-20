@@ -17,6 +17,7 @@ const noScore = document.querySelector("#no-score")
 const saveRegisterBtn = document.querySelector(".salvar-registro");
 const deleteBtn = document.querySelector(".deletar");
 const deleteUserBtn = document.querySelector(".confirmar-deletar-conta");
+const saveUserEditBtn = document.querySelector(".salvar-profile-edit");
 
 const statusValidos = {
     quero_jogar: "Quero Jogar", 
@@ -49,6 +50,7 @@ document.querySelectorAll(".login-signup").forEach((botao) =>{
         loginPopup.showModal();
         document.querySelector("#form-login .form-error").textContent = "";
         document.querySelector("#form-signup .form-error").textContent = "";
+        document.querySelector("#form-login").reset();
     })
 })
 
@@ -79,12 +81,14 @@ document.querySelectorAll(".form-btn").forEach((botao) => {
         evento.preventDefault();
         document.querySelector("#form-login .form-error").textContent = "";
         document.querySelector("#form-signup .form-error").textContent = "";
+        document.querySelector("#form-login").reset();
         showForm(botao.dataset.aba);
     })
 })
 
 document.querySelector("#form-login").addEventListener("submit", (evento) => {
         evento.preventDefault();
+        document.querySelector("#form-login .form-error").textContent = "";
         const email = evento.target.querySelector("[name=email-login]").value;
         const password = evento.target.querySelector("[name=password-login]").value;
         userLogin(email, password);
@@ -92,6 +96,7 @@ document.querySelector("#form-login").addEventListener("submit", (evento) => {
 
 document.querySelector("#form-signup").addEventListener("submit", (evento) => {
         evento.preventDefault();
+        document.querySelector("#form-signup .form-error").textContent = "";
         const email = evento.target.querySelector("[name=email-signup]").value;
         const username = evento.target.querySelector("[name=username]").value;
         const password = evento.target.querySelector("[name=password-signup]").value;
@@ -100,7 +105,12 @@ document.querySelector("#form-signup").addEventListener("submit", (evento) => {
 })
 
 document.querySelector(".exit-btn").addEventListener("click", () => {
-    localStorage.removeItem("user");
+    try{
+        localStorage.removeItem("user");
+    }
+    catch(error){
+        console.error('Error', error);
+    }
     defineUser(null);
 })
 
@@ -182,6 +192,7 @@ document.querySelector("#edit-profile-btn").addEventListener("click", () => {
     document.querySelector("#change-email").value = loggedUser.email;
     document.querySelector("#change-username").value = loggedUser.username;
     document.querySelector("#change-birth-date").value = loggedUser.data_nascimento;
+    document.querySelector("#profile-edit .form-error").textContent = "";
     editProfilePopup.showModal();
 })
 
@@ -203,6 +214,20 @@ document.querySelectorAll(".fechar-delete-profile").forEach((botao) =>{
 
 deleteUserBtn.addEventListener("click", () => {
     deleteUser();
+})
+
+saveUserEditBtn.addEventListener("click", () => {
+    document.querySelector("#profile-edit .form-error").textContent = "";
+
+    const changes = editProfile();
+
+    if(changes === null) return;
+
+    if (Object.keys(changes).length === 0){
+        document.querySelector("#profile-edit .form-error").textContent = "Nenhuma alteração para salvar";
+        return;
+    }
+    updateUser(changes);
 })
 
 const editRegister = () => {
@@ -243,6 +268,47 @@ const editRegister = () => {
 
     return mudancas;
 }
+
+const editProfile = () => {
+    const originalDataNascimento = loggedUser.data_nascimento ?? "";
+    const novaDataNascimento = document.querySelector("#change-birth-date").value;
+    const emailNovo = document.querySelector("#change-email").value.trim();
+    const usernameNovo = document.querySelector("#change-username").value.trim();
+
+    document.querySelector("#profile-edit .form-error").textContent = "";
+
+    const mudancas = {};
+
+    if (emailNovo !== loggedUser.email.trim()){
+        if(emailNovo === "") {
+            document.querySelector("#profile-edit .form-error").textContent = "Não é um email válido";
+            return null;
+        }
+        else 
+            mudancas.email = emailNovo;
+    }
+
+    if(usernameNovo !== loggedUser.username.trim()){
+        if(usernameNovo === "") {
+            document.querySelector("#profile-edit .form-error").textContent = "Não é um nome válido";
+            return null;
+        }
+        else 
+            mudancas.username = usernameNovo;
+    }
+
+    if(originalDataNascimento !== novaDataNascimento) {
+        if(novaDataNascimento === "") {
+            document.querySelector("#profile-edit .form-error").textContent = "Não é possível remover uma data";
+            return null;
+        }
+        else 
+            mudancas.data_nascimento = novaDataNascimento;
+    }
+
+    return mudancas;
+}
+
 
 const showScreen = (id) => {
     toHideList();
@@ -462,9 +528,8 @@ const insertPlatformListByName = (platformId, platformName) => {
 }
 
 const insertPlatformListById = (platforms) => {
-    
     platforms.forEach(platform => {
-    const opcao = document.createElement("option");
+        const opcao = document.createElement("option");
         opcao.textContent = platform.nome;
         opcao.value = platform.id;
         document.querySelector("#game-platforms").appendChild(opcao);
@@ -525,13 +590,23 @@ const getGamesList = async () => {
 const getGame = async (id) => {
     const url = `${api_url}jogos/${id}`;
     document.querySelector("#game-platforms").textContent = "";
+
+    const opcao = document.createElement("option");
+    opcao.textContent = "Carregando...";
+    opcao.value = "";
+    document.querySelector("#game-platforms").appendChild(opcao);
+
     fetch(url, {
         method: 'get',
     })
     .then((response) => {
         return response.json().then((data) => {
             if (response.ok) {
-                insertPlatformListById(data.plataformas);
+                document.querySelector("#game-platforms").textContent = "";
+                if(id === Number(registerPopup.dataset.id))
+                    insertPlatformListById(data.plataformas);
+                else
+                    document.querySelector("#register-form .form-error").textContent = "Houve uma falha no carregamento.";
             }
             else {
                 if (response.status === 422){
@@ -572,7 +647,7 @@ const userLogin = async (email, password) => {
         })
     })
      .then((response) => {
-        response.json().then((data) => {
+        return response.json().then((data) => {
             if (response.ok) {
                 try {
                     localStorage.setItem("user", JSON.stringify(data));    
@@ -613,7 +688,7 @@ const userSignup = async (email, username, password, birthdate) => {
         })
     })
      .then((response) => {
-        response.json().then((data) => {
+        return response.json().then((data) => {
             if (response.ok) {
                 document.querySelector("#form-signup .form-error").textContent = "";
                 userLogin(email, password);
@@ -630,6 +705,50 @@ const userSignup = async (email, username, password, birthdate) => {
      .catch((error) => {
         console.error('Error:', error);
      })
+}
+
+const updateUser = (changes) => {
+    const url = `${api_url}usuarios/${loggedUser.id}?usuario_id=${loggedUser.id}`;
+
+    saveUserEditBtn.disabled = true;
+    fetch(url, {
+        method: 'PATCH',
+        headers: { "Content-Type": "application/json"},
+        body: JSON.stringify(changes)
+    })
+    .then((response) => {
+        return response.json().then((data) => {
+            if(response.ok) {
+                loggedUser = data;
+                
+                try{
+                    localStorage.setItem("user", JSON.stringify(data));
+                }
+                catch(error){
+                    console.error('Error', error);
+                }
+                
+                defineUser(loggedUser);
+
+                editProfilePopup.close();
+            }
+            else {
+                if (response.status === 422){
+                    document.querySelector("#profile-edit .form-error").textContent = "Verifique os dados informados";
+                }
+                else{
+                    document.querySelector("#profile-edit .form-error").textContent = data.message;
+                }    
+            }
+        })
+    })
+    .catch((error) => {
+        console.error('Error', error);
+        document.querySelector("#profile-edit .form-error").textContent = "Não foi possível salvar as mudanças";
+    })
+    .finally(() => {
+        saveUserEditBtn.disabled = false;
+    })
 }
 
 const deleteUser = async() => {

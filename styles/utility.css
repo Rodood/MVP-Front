@@ -71,3 +71,16 @@
 .hidden {
     display: none !important;
 }
+
+.bottom-1 {
+    margin-bottom: 1rem;
+}
+
+.flex-end {
+    justify-content: flex-end;
+}
+
+.form-error {
+    color: #FFCCD3;
+    font-size: var(--fs-sm);
+}

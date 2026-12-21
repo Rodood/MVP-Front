@@ -22,3 +22,20 @@
     --btn-bg-color: var(--hover-color);
     border-color: var(--border-hover-color);
 }
+
+.delete-btn {
+    background-color: #4D021899;
+    border-color: #8B0836;
+    color: #FFCCD3;
+
+    &:hover {
+        background-color: #8B083699;
+        border-color: #8B0836;
+    }
+}
+
+.save-btn {
+    border: 0;
+    background-color: var(--brand-color);
+    color: #09241C;
+}

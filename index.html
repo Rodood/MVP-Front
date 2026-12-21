@@ -366,52 +366,56 @@
     </main>
 
     <dialog id="login">
-        <h2>Acesse o Katalog</h2>
-        <button id="fechar-login" type="button">X</button>
+        <div class="flex space-between items-center bottom-1">
+            <h2>Acesse o Katalog</h2>
+            <button id="fechar-login" class=" btn px-sm py-sm" type="button">X</button>
+        </div>
 
-        <button class="form-btn active" type="button" data-aba="form-login">Login</button>
-        <button class="form-btn" type="button" data-aba="form-signup">Cadastrar</button>
+        <div class="tabs bottom-1">
+            <button class="form-btn active" type="button" data-aba="form-login">Login</button>
+            <button class="form-btn" type="button" data-aba="form-signup">Cadastrar</button>
+        </div>
 
         <form id="form-login">
             <p class="form-error"></p>
-            <div class="email-field">
+            <div class="email-field grid gap-.5 bottom-1">
                 <label for="email-login">E-mail</label>
                 <input type="email" id="email-login" name="email-login" placeholder="abc@abc.com">
             </div>
 
-            <div class="password-field">
+            <div class="password-field grid gap-.5 bottom-1">
                 <label for="password-login">Senha</label>
                 <input type="password" id="password-login" name="password-login">
             </div>
 
-            <button type="submit">
+            <button class="btn px-sm py-sm save-btn" type="submit">
                 Entrar
             </button>
         </form>
 
         <form id="form-signup" class="hidden">
             <p class="form-error"></p>
-            <div class="email-field">
+            <div class="email-field grid gap-.5 bottom-1">
                 <label for="email-signup">E-mail</label>
                 <input type="email" id="email-signup" name="email-signup" placeholder="abc@abc.com" required>
             </div>
 
-            <div class="username-field">
+            <div class="username-field grid gap-.5 bottom-1">
                 <label for="username">Username</label>
                 <input type="text" id="username" name="username" minlength="3" maxlength="18" required>
             </div>
 
-            <div class="password-field">
+            <div class="password-field grid gap-.5 bottom-1">
                 <label for="password-signup">Senha</label>
                 <input type="password" id="password-signup" name="password-signup" required>
             </div>
 
-            <div class="birth-date-field">
+            <div class="birth-date-field grid gap-.5 bottom-1">
                 <label for="birth-date">Data de Nascimento</label>
                 <input type="date" name="birth-date" id="birth-date" required>
             </div>
 
-            <button type="submit">
+            <button class="btn px-sm py-sm save-btn" type="submit">
                 Criar conta
             </button>
         </form>
@@ -419,32 +423,35 @@
     </dialog>
 
     <dialog id="registro">
+        <div class="flex space-between items-center bottom-1">
+            <h2>Criar Registro</h2>
+            <button class="fechar-registro btn px-sm py-sm" type="button">X</button>
+        </div>
 
-        <h2>Criar Registro</h2>
-        <p id="game-title"></p>
-
-        <button class="fechar-registro" type="button">X</button>
+        <p id="game-title" class="bottom-1"></p>
 
         <form id="register-form">
             <p class="form-error"></p>
-
-            <div class="game-platform-field">
-                <label for="game-platforms">Plataformas:</label>
-                <select name="game-platforms" id="game-platforms"></select>
-            </div>
-
-            <div class="status-field">
-                <label for="game-status">Status</label>
-                <select name="game-status" id="game-status">
-                    <option value="quero_jogar">Quero Jogar</option>
-                    <option value="jogarei_depois">Jogarei Depois</option>
-                    <option value="jogando">Jogando</option>
-                    <option value="joguei">Joguei</option>
-                    <option value="zerei">Zerei</option>
-                    <option value="aposentei">Aposentei</option>
-                    <option value="guardei">Guardei</option>
-                    <option value="abandonei">Abandonei</option>
-                </select>
+            
+            <div class="two-columns bottom-1">
+                <div class="game-platform-field grid gap-.5">
+                    <label for="game-platforms">Plataformas:</label>
+                    <select name="game-platforms" id="game-platforms"></select>
+                </div>
+    
+                <div class="status-field grid gap-.5">
+                    <label for="game-status">Status</label>
+                    <select name="game-status" id="game-status">
+                        <option value="quero_jogar">Quero Jogar</option>
+                        <option value="jogarei_depois">Jogarei Depois</option>
+                        <option value="jogando">Jogando</option>
+                        <option value="joguei">Joguei</option>
+                        <option value="zerei">Zerei</option>
+                        <option value="aposentei">Aposentei</option>
+                        <option value="guardei">Guardei</option>
+                        <option value="abandonei">Abandonei</option>
+                    </select>
+                </div>
             </div>
 
             <div class="score-field">
@@ -457,70 +464,107 @@
                 </div>
             </div>
 
-            <div class="dates-fields">
-                <label for="start-date-field">Início</label>
-                <input type="date" name="start-date-field" id="start-date-field">
-                <label for="end-date-field">Fim</label>
-                <input type="date" name="end-date-field" id="end-date-field">
+            <div class="dates-fields two-columns bottom-1">
+                <div class="grid gap-.5">
+                    <label for="start-date-field">Início</label>
+                    <input type="date" name="start-date-field" id="start-date-field">
+                </div>
+
+                <div class="grid gap-.5">
+                    <label for="end-date-field">Fim</label>
+                    <input type="date" name="end-date-field" id="end-date-field">
+                </div>
             </div>
 
-            <div class="review-field">
+            <div class="review-field grid gap-.5 bottom-1">
                 <label for="detailed-review">Review</label>
                 <textarea name="detailed-review" id="detailed-review" placeholder="O que achou do jogo?"></textarea>
             </div>
 
-            <button class="salvar-registro" type="submit">Salvar</button>
-            <button class="fechar-registro" type="button">Cancelar</button>
+            <div class="flex items-center gap-.5 flex-end">
+                <button class="fechar-registro btn px-sm py-sm" type="button">Cancelar</button>
+                <button class="salvar-registro btn px-sm py-sm save-btn" type="submit">Salvar</button>
+            </div>
         </form>
 
     </dialog>
 
     <dialog id="delete">
-        <h2>Excluir registro?</h2>
-        <button class="fechar-delete" type="button">X</button>
+        <div class="flex space-between items-center bottom-1">
+            <h2>Excluir registro?</h2>
+            <button class="fechar-delete btn px-sm py-sm" type="button">X</button>
+        </div>
+        
+        <div class="bottom-1">
+            <p class="form-error"></p>
+            <p id="aviso">A avaliação e as datas deste registro serão removidas. Esta ação não pode ser desfeita.</p>
+        </div>
 
-        <p id="aviso">A avaliação e as datas deste registro serão removidas. Esta ação não pode ser desfeita.</p>
-        <p class="form-error"></p>
-
-        <button class="fechar-delete" type="button">Cancelar</button>
-        <button class="deletar" type="button">Excluir registro</button>
+        <div class="flex items-center gap-.5 flex-end">
+            <button class="fechar-delete btn px-sm py-sm" type="button">Cancelar</button>
+            <button class="deletar btn delete-btn px-sm py-sm flex items-center gap-.5" type="button">
+                <img src="assets/icons/checkpoint-icone-trash.svg" alt="ícone de lixeira">
+                Excluir registro
+            </button>
+        </div>
     </dialog>
 
     <dialog id="profile-edit">
-        <h2>Editar Perfil</h2>
-        <button class="fechar-profile-edit" type="button">X</button>
+        <div class="flex space-between items-center bottom-1">
+            <h2>Editar Perfil</h2>
+            <button class="fechar-profile-edit btn px-sm py-sm" type="button">X</button>
+        </div>
 
         <p class="form-error"></p>
         <form id="profile-edit-form">
-            <div class="email-field">
+            <div class="email-field grid gap-.5 bottom-1">
                 <label for="change-email">E-mail</label>
                 <input type="email" id="change-email" name="change-email" placeholder="abc@abc.com">
             </div>
 
-            <div class="username-field">
+            <div class="username-field grid gap-.5 bottom-1">
                 <label for="change-username">Username</label>
                 <input type="text" id="change-username" name="change-username" minlength="3" maxlength="18">
             </div>
 
-            <div class="birth-date-field">
+            <div class="birth-date-field grid gap-.5 bottom-1">
                 <label for="change-birth-date">Data de Nascimento</label>
                 <input type="date" name="change-birth-date" id="change-birth-date">
             </div>
 
-            <button class="salvar-profile-edit" type="button">Salvar perfil</button>
-            <button class="deletar-conta" type="button">Excluir Conta</button>
+            <div class="flex flex-end bottom-1">
+                <button class="salvar-profile-edit btn px-sm py-sm save-btn" type="button">Salvar perfil</button>
+            </div>
+
+            <div class="divider bottom-1"></div>
+
+            <div class="flex flex-end">
+                <button class="deletar-conta delete-btn btn px-sm py-sm flex items-center gap-.5" type="button">
+                    <img src="assets/icons/checkpoint-icone-trash.svg" alt="ícone de lixeira">
+                    Excluir Conta
+                </button>
+            </div>
         </form>
     </dialog>
 
     <dialog id="delete-profile">
-        <h2>Excluir conta?</h2>
-        <button class="fechar-delete-profile" type="button">X</button>
+        <div class="flex space-between items-center bottom-1">
+            <h2>Excluir conta?</h2>
+            <button class="fechar-delete-profile btn px-sm py-sm" type="button">X</button>
+        </div>
 
-        <p id="aviso-conta">Seu perfil e todos os registros serão removidos. Esta ação não pode ser desfeita.</p>
-        <p class="form-error"></p>
+        <div class="bottom-1">
+            <p class="form-error"></p>
+            <p id="aviso-conta">Seu perfil e todos os registros serão removidos. Esta ação não pode ser desfeita.</p>
+        </div>
 
-        <button class="fechar-delete-profile" type="button">Cancelar</button>
-        <button class="confirmar-deletar-conta" type="button">Excluir Conta</button>
+        <div class="flex items-center gap-.5 flex-end">
+            <button class="fechar-delete-profile btn px-sm py-sm" type="button">Cancelar</button>
+            <button class="confirmar-deletar-conta btn delete-btn px-sm py-sm flex items-center gap-.5" type="button">
+                <img src="assets/icons/checkpoint-icone-trash.svg" alt="ícone de lixeira">
+                Excluir Conta
+            </button>
+        </div>
     </dialog>
 
     <script src="scripts/main.js"></script>
